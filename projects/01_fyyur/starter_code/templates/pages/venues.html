@@ -1,3 +1,15 @@
+<script>
+	function onDeleteVenue(venueId) {
+		fetch(`/venues/${venueId}`, {
+			method: 'DELETE'
+		}).then(res => {
+			if(res.ok) {
+				window.location.href = '/';
+			}
+		});
+	}
+</script>
+
 {% extends 'layouts/main.html' %}
 {% block title %}Fyyur | Venues{% endblock %}
 {% block content %}
@@ -5,14 +17,15 @@
 <h3>{{ area.city }}, {{ area.state }}</h3>
 	<ul class="items">
 		{% for venue in area.venues %}
-		<li>
-			<a href="/venues/{{ venue.id }}">
+		<li class="flex" style="align-items: center;">
+			<a href="/venues/{{ venue.id }}" style="flex: 1; text-decoration: none; color: inherit;">
 				<i class="fas fa-music"></i>
-				<div class="item">
+				<div class="item" style="display: inline-block; margin-left: 8px;">
 					<h5>{{ venue.name }}</h5>
 				</div>
 			</a>
-		</li>
+			<button onclick="onDeleteVenue('{{ venue.id }}')" class="btn btn-danger btn-xs">Delete</button>
+    	</li>
 		{% endfor %}
 	</ul>
 {% endfor %}
